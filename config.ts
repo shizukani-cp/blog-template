@@ -2,7 +2,7 @@ export const siteConfig = {
   site: {
     title: "タイトルの例",
     site: "https://example.com",
-    base: "/blog",
+    base: "/blog-template",
   },
   home: {
     title: "ホーム",
