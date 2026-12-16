@@ -1,0 +1,114 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import { siteConfig } from "../../../config.ts";
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+
+  posts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+  return posts.map((post, index) => {
+    const newerPost = index > 0 ? posts[index - 1] : null;
+    const olderPost = index < posts.length - 1 ? posts[index + 1] : null;
+
+    const newer = newerPost ? {
+      slug: newerPost.id,
+      title: newerPost.data.title
+    } : null;
+
+    const older = olderPost ? {
+      slug: olderPost.id,
+      title: olderPost.data.title
+    } : null;
+
+    return {
+      params: { slug: post.id },
+      props: { post, older, newer },
+    };
+  });
+}
+
+const { post, older, newer } = Astro.props;
+import { render } from 'astro:content';
+const { Content, headings } = await render(post);
+
+const LEVEL_AND_SIZE: Record<number, number> = {
+  1: 25, 2: 20, 3: 15, 4: 12, 5: 10, 6: 8,
+};
+
+const dateFormatter = new Intl.DateTimeFormat("ja-JP", {
+  year: "numeric", month: "2-digit", day: "2-digit",
+});
+
+function formatDate(date: Date) {
+  return dateFormatter.format(date).replace(/\//g, "-");
+}
+
+const btnBaseClass = [
+  "group flex w-full flex-col",
+  "rounded-lg border border-gray-700",
+  "p-4 transition-all",
+  "hover:border-blue-500 hover:bg-gray-800",
+  "sm:w-[48%] no-underline"
+].join(" ");
+---
+<Layout title={post.data.title} description={post.data.description}>
+  <aside>
+    <nav id="sidebar">
+      <details><summary>目次はこちら</summary>
+        {headings.map((h) => (
+          <p style={`font-size: ${LEVEL_AND_SIZE[h.depth] / 13}rem`}>
+            <a href={`#${encodeURIComponent(h.text)}`}>{h.text}</a>
+          </p>
+        ))}
+      </details>
+    </nav>
+  </aside>
+
+  <main class="article">
+    <h1>{post.data.title}</h1>
+    <time>{formatDate(post.data.date)}</time>
+    {post.data.tags.length > 0 && (
+      <div class="flex gap-2 mt-2 mb-6">
+        {post.data.tags.map((tag) => (
+          <a href={`/blog/tags/${tag}/`} class="text-xs bg-gray-800 text-blue-400 px-2 py-1 rounded no-underline hover:bg-gray-700">
+            #{tag}
+          </a>
+        ))}
+      </div>
+    )}
+    {post.data.archived && <small>※この記事はアーカイブされた記事です</small><br /> }
+    <small>{post.data.description}</small>
+
+    <Content />
+
+    <div class="mt-12 border-t border-gray-800 pt-8">
+      <div class="flex flex-col gap-4 sm:flex-row sm:justify-between">
+        {older ? (
+          <a href={`${siteConfig.site.base}/articles/${older.slug}/`} class={btnBaseClass}>
+            <span class="mb-2 text-xs font-bold text-gray-500 group-hover:text-blue-400">
+              &laquo; 前の記事
+            </span>
+            <span class="line-clamp-2 text-sm font-bold text-gray-200 group-hover:text-blue-300">
+              {older.title}
+            </span>
+          </a>
+        ) : (
+          <div class="hidden sm:block sm:w-[48%]" />
+        )}
+
+        {newer && (
+          <a href={`${siteConfig.site.base}/articles/${newer.slug}/`} class={`${btnBaseClass} items-end text-right`}>
+            <span class="mb-2 text-xs font-bold text-gray-500 group-hover:text-blue-400">
+              次の記事 &raquo;
+            </span>
+            <span class="line-clamp-2 text-sm font-bold text-gray-200 group-hover:text-blue-300">
+              {newer.title}
+            </span>
+          </a>
+        )}
+      </div>
+    </div>
+  </main>
+</Layout>

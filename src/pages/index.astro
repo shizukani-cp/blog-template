@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Card from '../components/Card.astro';
+
+import { siteConfig } from "../../config.ts";
+
+const articles = (await getCollection('blog')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+
+const formatDate = (date: Date) => {
+  return date.toLocaleDateString('ja-JP', { year: 'numeric', month: '2-digit', day: '2-digit' }).replace(/\//g, '-');
+};
+---
+<Layout title={siteConfig.home.title} description={siteConfig.home.description}>
+  <main id="pages">
+    <label class="toggleButton">
+      <input type="checkbox" id="toggleButton" class="toggleButton__checkbox" />
+    </label>
+    <div class="cards">
+      {articles.map((article) => (
+        <Card article={article} />
+      ))}
+    </div>
+  </main>
+    <script>
+    const toggle = document.getElementById("toggleButton");
+
+    toggle?.addEventListener("change", () => {
+      if (toggle.checked) {
+        document.body.classList.add("show-archived");
+      } else {
+        document.body.classList.remove("show-archived");
+      }
+    });
+  </script>
+</Layout>

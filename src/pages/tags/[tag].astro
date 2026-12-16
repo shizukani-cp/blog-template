@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Card from '../../components/Card.astro';
+
+export async function getStaticPaths() {
+  const allPosts = await getCollection('blog');
+
+  const uniqueTags = [...new Set(allPosts.map((post) => post.data.tags).flat())];
+
+  return uniqueTags.map((tag) => {
+    const filteredPosts = allPosts.filter((post) => post.data.tags.includes(tag));
+    return {
+      params: { tag },
+      props: { posts: filteredPosts },
+    };
+  });
+}
+
+const { tag } = Astro.params;
+const { posts } = Astro.props;
+
+---
+<Layout title={tag} description={`${tag}タグの記事一覧`}>
+  <main>
+    <h2 class="text-2xl font-bold mb-6">「{tag}」タグの記事一覧</h2>
+    <div class="cards">
+      {posts.map((article) => (
+      <Card article={article} tag={tag} />
+      ))}
+    </div>
+  </main>
+</Layout>

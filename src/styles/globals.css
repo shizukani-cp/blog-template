@@ -1,0 +1,192 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+body {
+  font-family: 'Arial', sans-serif;
+  line-height: 1.6;
+  background-color: #1a1a1a;
+  color: #ccc;
+  margin: 0;
+}
+
+.prose p {
+  margin-top: 0.5em !important;
+  margin-bottom: 0.5em !important;
+  line-height: 1.4 !important;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+header {
+  background-color: #333;
+  color: #fff;
+  padding: 10px 0;
+}
+
+nav ul {
+  list-style-type: none;
+  display: flex;
+  gap: 20px;
+}
+
+nav ul li a {
+  color: #fff;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+a {
+  color: #66b3ff;
+}
+
+ol {
+  padding-left: 1%;
+}
+
+main {
+  font-size: 1.1rem;
+}
+
+img {
+  width: 100%;
+  height: auto;
+}
+
+img.title-image {
+  width: auto;
+  height: 5.4em;
+  margin: auto;
+}
+
+.toggleButton {
+  margin-left: auto;
+  position: relative;
+  display: block;
+  width: 56px;
+  height: 28px;
+  border: 1px solid #555555;
+  border-radius: 9999px;
+  background-color: #dddddd;
+  cursor: pointer;
+}
+
+.toggleButton:has(:focus-visible) {
+  outline: auto;
+  outline: auto -webkit-focus-ring-color;
+}
+
+.toggleButton:has(:checked) {
+  background-color: #4ade80;
+}
+
+.toggleButton::before {
+  content: "アーカイブ済みの記事を表示する";
+  position: absolute;
+  right: calc(100% + 8px);
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+}
+
+.toggleButton__checkbox {
+  appearance: none;
+  position: absolute;
+  top: 50%;
+  left: 2px;
+  width: 24px;
+  height: 24px;
+  border: 1px solid #555555;
+  border-radius: 9999px;
+  transform: translateY(-50%);
+  outline: none;
+  background-color: #ffffff;
+  transition: left 0.2s;
+  cursor: pointer;
+}
+
+.toggleButton__checkbox:checked {
+  left: calc(100% - 26px);
+}
+
+.back-next {
+  width: 49%;
+}
+
+.date-right {
+  float: right;
+}
+
+div.card {
+  display: block;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 16px;
+  margin: 12px 0;
+  text-decoration: none;
+  color: inherit;
+  background: #1e1e1e;
+  transition: background 0.2s;
+}
+
+div.card:hover {
+  background: #2a2a2a
+}
+
+div.card.archived {
+  border: 1px solid #aaa;
+  background: #191919;
+  display: none;
+}
+
+body.show-archived .card.archived {
+  display: block;
+}
+
+div.card:hover {
+  background: #252525;
+}
+
+div.card h3 {
+  font-size: 1.8rem;
+  margin: 0 0 8px 0;
+}
+
+div.card.archived h3 {
+  color: #aaa;
+}
+
+div.card p {
+  color: #c0c0c0;
+  font-size: 1rem;
+  margin: 0 0 12px 0;
+}
+
+div.card small {
+  color: #a0a0a0;
+}
+
+a.index {
+  color: #ffffff;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+pre,
+pre code {
+  color: #ffffff;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+main.article ul {
+  list-style: disc;
+  padding-left: 40px;
+}
+
+main.articles ol {
+  padding-left: 40px;
+}

@@ -1,0 +1,57 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+import "../styles/globals.css";
+import { siteConfig } from "../../config.ts";
+
+const { title, description } = Astro.props;
+const siteUrl = "https://shizukani-cp.github.io/blog/";
+const ogImage = new URL("/title.png", siteUrl).href;
+---
+
+<!DOCTYPE html>
+<html lang="ja" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+
+    <title>{title} - {siteConfig.site.title}</title>
+    <meta name="description" content={description} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={siteUrl} />
+    <meta property="og:title" content="{`${title} - ${siteConfig.site.title}`}" />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+
+    <link rel="alternate" type="application/rss+xml" title={title} href="{siteConfig.site.base}/rss.xml" />
+  </head>
+  <body>
+    <header class="flex w-full items-center justify-between px-4 py-3 border-b">
+      <a href={`${siteConfig.site.base}/`}>
+        <img
+          src={`${siteConfig.site.base}/title.png`}
+          alt="タイトル画像"
+          class="title-image"
+        />
+      </a>
+      <div class="flex items-center gap-6">
+        <nav>
+          <ul class="flex gap-4">
+            <li>
+              <a href={`${siteConfig.site.base}/`}>ホーム</a>
+            </li>
+          </ul>
+        </nav>
+        <span class="hidden text-xs text-gray-400 md:block">&copy; {siteConfig.credit}</span>
+      </div>
+    </header>
+
+    <main class="prose prose-invert max-w-none container mx-auto px-4">
+      <slot />
+    </main>
+  </body>
+</html>
