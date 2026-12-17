@@ -1,8 +1,8 @@
 export const siteConfig = {
   site: {
     title: "タイトルの例",
-    site: "https://example.com",
-    base: "/blog-template",
+    site: "https://example.github.io",
+    base: "/blog",
   },
   home: {
     title: "ホーム",
